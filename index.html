@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E-Commerce Sederhana</title>
+
+  <style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.filter {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  background: #3b5bdb;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #2745b3;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 10px 0;
+}
+
+.harga {
+  color: green;
+  font-weight: bold;
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card img {
+    height: 180px;
+  }
+}
+
+/* ========================= */
+/* HP */
+/* ========================= */
+@media screen and (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .card img {
+    height: 180px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+  }
+
+  .harga {
+    font-size: 16px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <h1>Daftar Produk</h1>
+
+  <!-- Filter -->
+  <div class="filter">
+    <button onclick="filterProduk('Semua')">Semua</button>
+    <button onclick="filterProduk('Elektronik')">Elektronik</button>
+    <button onclick="filterProduk('Fashion')">Fashion</button>
+    <button onclick="filterProduk('Makanan')">Makanan</button>
+  </div>
+
+  <!-- Tempat Produk -->
+  <div class="container" id="produkContainer"></div>
+
+  <script>
+    // Array produk
+    const produk = [
+      {
+        nama: "Laptop Gaming",
+        harga: 12000000,
+        deskripsi: "Laptop untuk gaming dan editing.",
+        kategori: "Elektronik",
+        gambar: "https://images.unsplash.com/photo-1630794180018-433d915c34ac?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      },
+      {
+        nama: "Kaos Oversize",
+        harga: 120000,
+        deskripsi: "Kaos nyaman dan keren.",
+        kategori: "Fashion",
+        gambar: "https://images.unsplash.com/photo-1661110546797-d86cc72a2765?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      },
+      {
+        nama: "Burger Special",
+        harga: 35000,
+        deskripsi: "Burger daging premium.",
+        kategori: "Makanan",
+        gambar: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?q=80&w=1415&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      },
+      {
+        nama: "Headset Bluetooth",
+        harga: 250000,
+        deskripsi: "Suara jernih dan bass kuat.",
+        kategori: "Elektronik",
+        gambar: "https://images.unsplash.com/photo-1613040809024-b4ef7ba99bc3?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      },
+    {
+        nama: "Sepatu Sneakers",
+        harga: 300000,
+        deskripsi: "Nyaman di gunakan sehari-hari.",
+        kategori: "Fashion",
+        gambar: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      }
+      
+
+    ];
+
+    const container = document.getElementById("produkContainer");
+
+    // Menampilkan produk
+    function tampilkanProduk(data) {
+      container.innerHTML = "";
+
+      data.forEach(item => {
+        container.innerHTML += `
+          <div class="card">
+            <img src="${item.gambar}" alt="${item.nama}">
+            <h3>${item.nama}</h3>
+            <p class="harga">Rp ${item.harga.toLocaleString()}</p>
+            <p>${item.deskripsi}</p>
+            <small>Kategori: ${item.kategori}</small>
+          </div>
+        `;
+      });
+    }
+
+    // Filter produk
+    function filterProduk(kategori) {
+      if (kategori === "Semua") {
+        tampilkanProduk(produk);
+      } else {
+        const hasilFilter = produk.filter(
+          item => item.kategori === kategori
+        );
+        tampilkanProduk(hasilFilter);
+      }
+    }
+
+    // Tampilkan semua produk saat awal
+    tampilkanProduk(produk);
+  </script>
+
+</body>
+</html>>
